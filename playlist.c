@@ -69,7 +69,9 @@ void insertAtEnd(Playlist* list, Song data) {
 // Function to delete a song with a specific id
 void deleteSong(Playlist* list, unsigned int id) {
     Node* current = list->head;
+    int found = 0;
     while (current != NULL) {
+        Node* next = current->next;
         if (current->data.id == id) {
             if (current->prev != NULL) {
                 current->prev->next = current->next;
@@ -85,10 +87,14 @@ void deleteSong(Playlist* list, unsigned int id) {
 
             free(current);
             list->length--;
+            found = 1;
         }
-        current = current->next;
+        current = next;
     }
-    printf("Song with id %d not found.\n", id);
+    if (!found)
+    {
+        printf("Song with id %d not found.\n", id);
+    }
 }
 
 void displayPlaylist(Playlist* list) {
