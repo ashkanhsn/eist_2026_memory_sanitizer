@@ -22,12 +22,15 @@ typedef struct {
 } Playlist;
 
 Node* createNode(Song data) {
-    Node* newNode;
-    if (newNode != NULL) {
-        newNode->data = data;
-        newNode->prev = NULL;
-        newNode->next = NULL;
+    Node* newNode = malloc(sizeof(*newNode))
+    if (!newNode)
+    {
+        return NULL;
     }
+    
+    newNode->data = data;
+    newNode->prev = NULL;
+    newNode->next = NULL;
     return newNode;
 }
 
@@ -64,7 +67,7 @@ void insertAtEnd(Playlist* list, Song data) {
 }
 
 // Function to delete a song with a specific id
-void deleteSong(Playlist* list, int id) {
+void deleteSong(Playlist* list, unsigned int id) {
     Node* current = list->head;
     while (current != NULL) {
         if (current->data.id == id) {
@@ -109,14 +112,14 @@ void clearPlaylist(Playlist* list) {
     list->tail = NULL;
 }
 
-void moveSong(Playlist* list, int songId, int newPosition) {
+void moveSong(Playlist* list, unsigned int songId, int newPosition) {
     if(newPosition < 0 && newPosition >= list->length){
         printf("New position out of playlist scope.");
         return;
     }
     //Finding song with given id
     Node* current = list->head;
-    int oldPosition = -1, i;
+    int oldPosition = -1, i = 0;
     while(i < list->length){
         if(current->data.id == songId){
             oldPosition = i;
@@ -174,9 +177,16 @@ void moveSong(Playlist* list, int songId, int newPosition) {
 }
 Playlist initializePlaylist( char* title ) {
     Playlist myPlaylist;
+    myPlaylist.head = NULL;
+    myPlaylist.tail = NULL;
+    myPlaylist.length = 0;
+
+    strncpy(myPlaylist.title, title, sizeof(myPlaylist.title) - 1);
+    myPlaylist.title[sizeof(myPlaylist.title) - 1] = '\0';
+
     return myPlaylist;
 }
-int main() {
+int main(void) {
 
     Playlist myPlaylist = initializePlaylist("Album 1");
 
