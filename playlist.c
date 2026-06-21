@@ -22,7 +22,7 @@ typedef struct {
 } Playlist;
 
 Node* createNode(Song data) {
-    Node* newNode = malloc(sizeof(*newNode))
+    Node* newNode = malloc(sizeof(*newNode));
     if (!newNode)
     {
         return NULL;
